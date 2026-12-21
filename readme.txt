@@ -101,8 +101,8 @@ Stylesheet bundle only (load-styles.php, minified KB): Dashboard 421 to 304 (28%
 == Changelog ==
 
 = Unreleased =
-* Fixed: Writing Settings keeps the user profile scripts, because the Post via email password field needs them to stay masked and to toggle visibility.
-* Fixed: Plugin Check findings. The Tested up to header stays in the readme only, translated strings pass the lazy-admin text domain, the user agent is unslashed and sanitized, deferred asset templates keep a PHPCS ignore because WordPress prints that markup, and the short description is under 150 characters.
+* Fixed: saving Writing Settings no longer empties the Post via email password. The plugin dropped the user profile scripts there, but the password field needs them to fill in the saved password, keep it masked and toggle visibility.
+* Fixed: Plugin Check findings. The Tested up to header stays in the readme only, translated strings pass a text domain (the admin bar button keeps core's strings, so core's translations still apply), the user agent is unslashed and sanitized, deferred asset templates keep a PHPCS ignore because WordPress prints that markup, and the short description is under 150 characters.
 
 = 0.5.4 =
 * Changed: the Command Palette assets are now prefetched on idle instead of loaded on idle, matching WordPress core (PR #15871). Prefetching downloads the assets into the browser cache without parsing or running them, so the first open only parses them from cache (about 100 to 250 ms) and page views where the palette is never opened no longer parse and run about 5 MB of JavaScript in the background. Turn it off with the la_prefetch_palette_on_idle filter.

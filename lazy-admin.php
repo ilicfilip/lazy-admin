@@ -421,8 +421,8 @@ function la_admin_bar_command_palette_menu( WP_Admin_Bar $wp_admin_bar ): void {
 	}
 
 	$shortcut_labels = array(
-		'appleOS' => _x( '⌘K', 'keyboard shortcut to open the command palette', 'lazy-admin' ),
-		'default' => _x( 'Ctrl+K', 'keyboard shortcut to open the command palette', 'lazy-admin' ),
+		'appleOS' => _x( '⌘K', 'keyboard shortcut to open the command palette', 'default' ), // phpcs:ignore WordPress.WP.I18n.TextDomainMismatch -- Core's string, so core's translations are used.
+		'default' => _x( 'Ctrl+K', 'keyboard shortcut to open the command palette', 'default' ), // phpcs:ignore WordPress.WP.I18n.TextDomainMismatch -- Core's string, so core's translations are used.
 	);
 	$apple_pattern   = 'Macintosh|Mac OS X|Mac_PowerPC';
 	$user_agent      = isset( $_SERVER['HTTP_USER_AGENT'] ) ? sanitize_text_field( wp_unslash( $_SERVER['HTTP_USER_AGENT'] ) ) : '';
@@ -432,7 +432,7 @@ function la_admin_bar_command_palette_menu( WP_Admin_Bar $wp_admin_bar ): void {
 		'<span class="ab-label"><kbd>%s</kbd><span class="screen-reader-text"> %s</span></span>',
 		$shortcut_label,
 		/* translators: Hidden accessibility text. */
-		__( 'Open command palette', 'lazy-admin' ),
+		__( 'Open command palette', 'default' ), // phpcs:ignore WordPress.WP.I18n.TextDomainMismatch -- Core's string, so core's translations are used.
 	);
 
 	/*
